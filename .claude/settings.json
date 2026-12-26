@@ -11,6 +11,7 @@
     ],
     "ask": [
       "Bash(php bin/migrate.php)",
+      "Bash(php bin/reset.php *)",
       "Bash(git push *)",
       "Bash(git reset *)",
       "Edit(/config/module-groups.csv)"

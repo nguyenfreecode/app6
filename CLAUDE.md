@@ -12,21 +12,24 @@ Trả lời, viết tài liệu và chú thích code bằng **tiếng Việt**. 
 - `php bin/check-naming.php` kiểm tra đặt tên và ranh giới module. **Phải đạt trước khi báo xong việc.**
 - `php bin/migrate.php --status` xem migration chưa chạy
 - `php bin/migrate.php` chạy migration và đồng bộ danh bạ module, quyền
+- `php bin/reset.php --yes` xóa sạch bảng để cài lại từ đầu, chỉ khi `APP_ENV=dev`. **Luôn hỏi người dùng trước.**
 - `php bin/seed.php` nạp dữ liệu mẫu chưa nạp (chỉ chạy khi `APP_ENV=dev`)
 
-## Bốn tầng, 16 nhóm (nguồn chính: `config/module-groups.csv`)
+## Bốn tầng, 20 nhóm (nguồn chính: `config/module-groups.csv`)
 | Tầng | Nhóm |
 |---|---|
-| core | sys, mdm, fil |
-| shared | doc, rpt |
+| core | sys Hệ thống, org Tổ chức, iam Người dùng và phân quyền, com Dịch vụ chung, fil File, mdm Danh mục dùng chung |
+| shared | doc Tài liệu, rpt Báo cáo, api Kết nối ngoài |
 | business | hrm, crm, sal, pur, inv, mfg, qms, eam, fin, prj |
 | public | web (database riêng `app6_web`) |
+
+Chọn nhóm cho module mới theo bảng "Ranh giới các nhóm" trong `docs/01-architecture.md`.
 
 ## Quy tắc bắt buộc
 1. Mã module = nhóm 3 chữ + 3 số (`hrm001`). Phải có trong `config/module-registry.csv` TRƯỚC khi viết code. Không đổi, không tái sử dụng mã. Thêm nhóm mới phải hỏi người dùng.
 2. Tên bảng `{mã module}_{thực thể}`: chữ thường, số ít, tối đa 40 ký tự.
 3. Module chỉ GHI vào bảng của chính nó. Cần dữ liệu module khác thì gọi interface trong `Contracts/` của module đó và khai báo ở `requires` trong `module.json`.
-4. Khóa ngoại sang module khác chỉ được trỏ về nhóm sys, mdm, fil.
+4. Khóa ngoại sang module khác chỉ được trỏ về tầng core (sys, org, iam, com, fil, mdm).
 5. Không viết cứng tên database trong SQL hoặc PHP.
 6. Thư mục và tên file PHP khớp chính xác hoa thường với namespace (`app/Modules/Hrm/Hrm001`), nếu không sẽ lỗi trên Linux.
 7. Mọi truy vấn nghiệp vụ phải lọc theo phạm vi dữ liệu và bỏ bản ghi đã xóa mềm, thực hiện ở lớp nền trong `app/Core`, không viết lại ở từng module.

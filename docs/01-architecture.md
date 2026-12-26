@@ -19,6 +19,20 @@ Xếp tầng cho nhóm mới, dừng ở câu "có" đầu tiên:
 3. Mọi phòng ban đều dùng và không thuộc nghiệp vụ riêng nào? → shared
 4. Còn lại → business
 
+## Ranh giới các nhóm tầng core
+
+| Nhóm | Trả lời câu hỏi | Gồm |
+|---|---|---|
+| `sys` Hệ thống | Phần mềm **tự vận hành** thế nào? | Module, cấu hình, ngôn ngữ, nhật ký, lập lịch, sao lưu, giám sát, bảo trì |
+| `org` Tổ chức | Doanh nghiệp **gồm những đơn vị nào**? | Công ty, chi nhánh, bộ phận, nhóm |
+| `iam` Người dùng và phân quyền | **Ai** được vào và làm gì, ở đâu? | Người dùng, vai trò, bảo mật truy cập |
+| `com` Dịch vụ chung | Người dùng và nghiệp vụ **dùng chung tính năng gì**? | Đánh số, thông báo, email, nhập/xuất, phê duyệt, quy trình, tìm kiếm, AI |
+| `fil` File | File **nằm ở đâu**, ai xem được? | Lưu trữ, thư mục, chia sẻ, quét virus |
+| `mdm` Danh mục dùng chung | Nhiều nghiệp vụ **tra cứu dữ liệu gì**? | Đơn vị tính, sản phẩm, sau này có đối tác, tiền tệ |
+
+Phân biệt `sys` và `com`: chỉ quản trị viên kỹ thuật quan tâm thì là `sys`; người dùng thấy và dùng hằng ngày thì là `com`.
+`com` nằm ở tầng core vì hầu hết module cần đánh số và thông báo.
+
 ## Cấu trúc một module
 
 ```
@@ -58,7 +72,7 @@ Thư mục viết hoa đúng như namespace vì Linux phân biệt hoa thường
 {
   "code": "hrm001",
   "version": "1.0.0",
-  "requires": ["sys002", "sys003"],
+  "requires": ["org001", "iam001"],
   "permissions": {
     "employee": ["view", "create", "edit", "delete", "restore", "export"]
   },
@@ -73,22 +87,22 @@ Hành động chuẩn: `view`, `create`, `edit`, `delete`, `restore`, `approve`,
 
 ## Hooks: để dịch vụ hệ thống dùng được dữ liệu nghiệp vụ
 
-Tầng core không được phụ thuộc tầng business. Vì vậy `sys017` Tìm kiếm không gọi `hrm001`, mà `hrm001` **tự khai báo** class phục vụ tìm kiếm trong `hooks`. Class đó triển khai interface đặt ở `app/Core/Contracts/`.
+Tầng core không được phụ thuộc tầng business. Vì vậy `com007` Tìm kiếm không gọi `hrm001`, mà `hrm001` **tự khai báo** class phục vụ tìm kiếm trong `hooks`. Class đó triển khai interface đặt ở `app/Core/Contracts/`.
 
 | Hook | Dịch vụ sử dụng |
 |---|---|
-| `search` | sys017 Tìm kiếm |
-| `import`, `export` | sys014 Nhập và xuất |
-| `jobs` | sys011 Lập lịch |
-| `health` | sys018 Giám sát |
-| `ai` | sys022 Trợ lý AI |
-| `api` | sys020 Cổng API |
+| `search` | com007 Tìm kiếm |
+| `import`, `export` | com004 Nhập và xuất |
+| `jobs` | sys005 Lập lịch |
+| `health` | sys007 Giám sát |
+| `ai` | com008 Trợ lý AI |
+| `api` | api001 Cổng API |
 
 Giá trị là đường dẫn class trong module, không có `.php`. Danh sách hook được tạo sẵn trong cache, không quét thư mục khi chạy.
 
 ## Dịch vụ nền trong Core
 
-Log, cache, đa ngôn ngữ, xác thực và phân quyền được gần như mọi module dùng. Interface của chúng đặt ở `app/Core/Contracts/`, phần triển khai ở sys005, sys003, sys004, sys007. Riêng cache nằm hẳn trong Core. Module không cần khai báo các dịch vụ này trong `requires`, nhờ đó tránh phụ thuộc vòng giữa các module sys.
+Log, cache, đa ngôn ngữ, xác thực và phân quyền được gần như mọi module dùng. Interface của chúng đặt ở `app/Core/Contracts/`, phần triển khai ở sys003, iam001, iam002, sys004. Riêng cache nằm hẳn trong Core. Module không cần khai báo các dịch vụ này trong `requires`, nhờ đó tránh phụ thuộc vòng giữa các module nền tảng.
 
 ## Gọi module khác
 

@@ -30,13 +30,21 @@ Chạy từng câu, kiểm tra kết quả và commit trước khi sang câu ti�
 
 1. `Đọc CLAUDE.md và toàn bộ docs/. Lập kế hoạch cho Giai đoạn 0 trong docs/04-roadmap.md, chưa viết code.`
 2. `Thực hiện Giai đoạn 0 theo kế hoạch đã duyệt.`
-3. `/new-module sys003`, rồi lần lượt theo các bước của Giai đoạn 1.
+3. `/new-module iam001`, rồi lần lượt theo các bước của Giai đoạn 1.
 
 Tài khoản mẫu: `admin`, `manager.a`, `sales.a`, `viewer.b`. Mật khẩu: `App6@2026`.
 
-## Nếu đã cài bản trước
+## Cài lại từ bản trước
 
-Mã module và bảng đã được thiết kế lại. Xóa thư mục `app/Modules` cũ **trước khi** giải nén. Nếu database chỉ có dữ liệu mẫu, chạy `DROP DATABASE app6; DROP DATABASE app6_web;` rồi làm lại từ bước 3.
+1. Xóa thư mục `app/Modules` cũ, rồi giải nén bản mới đè lên. Giữ nguyên `.env`.
+2. Chạy lần lượt. Lệnh đầu **xóa mọi bảng** trong `app6` và `app6_web`, không ảnh hưởng tài khoản và quyền:
+
+```
+php bin/check-naming.php
+php bin/reset.php --yes
+php bin/migrate.php
+php bin/seed.php
+```
 
 ## Thư mục
 

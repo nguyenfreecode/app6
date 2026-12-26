@@ -1,9 +1,9 @@
 {
   "code": "sys004",
   "version": "1.0.0",
-  "requires": ["sys001", "sys002", "sys003"],
+  "requires": ["sys001"],
   "permissions": {
-    "role": ["view", "create", "edit", "delete", "restore"],
-    "user_role": ["view", "edit"]
+    "operation_log": ["view", "export"],
+    "data_log": ["view", "export"]
   }
 }

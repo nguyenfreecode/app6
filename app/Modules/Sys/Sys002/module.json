@@ -1,9 +1,8 @@
 {
   "code": "sys002",
   "version": "1.0.0",
-  "requires": ["sys001"],
+  "requires": ["sys001", "org001"],
   "permissions": {
-    "org": ["view", "create", "edit", "delete", "restore"],
-    "company_module": ["view", "edit"]
+    "setting": ["view", "edit"]
   }
 }

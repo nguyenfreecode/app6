@@ -1,8 +1,0 @@
-{
-  "code": "sys009",
-  "version": "1.0.0",
-  "requires": ["sys002"],
-  "permissions": {
-    "rule": ["view", "create", "edit", "delete", "restore"]
-  }
-}

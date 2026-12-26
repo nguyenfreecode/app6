@@ -1,10 +1,9 @@
 {
   "code": "sys003",
   "version": "1.0.0",
-  "requires": ["sys002"],
+  "requires": ["sys001"],
   "permissions": {
-    "user": ["view", "create", "edit", "delete", "restore", "reset_password"],
-    "session": ["view", "revoke"],
-    "login_his": ["view"]
+    "lang": ["view", "edit"],
+    "text": ["view", "edit"]
   }
 }

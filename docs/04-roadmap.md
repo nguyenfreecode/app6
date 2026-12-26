@@ -14,22 +14,22 @@ Mỗi giai đoạn chỉ bắt đầu khi giai đoạn trước đã chạy đư
 
 | Bước | Module | Xong khi |
 |---|---|---|
-| 1 | sys003 Người dùng: đăng nhập, đăng xuất, phiên, CAPTCHA bằng GD, khóa tạm | Đăng nhập được bằng tài khoản mẫu |
-| 2 | sys004 Phân quyền, sys008 Bảo mật truy cập | Phạm vi đúng như ví dụ trong `docs/03-security.md`; chặn đúng LAN/Internet |
-| 3 | sys007 Nhật ký | Mọi thao tác sau đó đều có log |
-| 4 | sys005 Ngôn ngữ, sys006 Cấu hình | Đổi được 3 ngôn ngữ |
-| 5 | mdm001 Đơn vị tính, rồi mdm002 Sản phẩm (cần sys009 Đánh số) | **Người dùng duyệt kỹ mdm002**, vì mọi module sau sao theo nó |
-| 6 | Màn hình quản lý: sys002 Tổ chức, sys003, sys004, sys001 Module | Quản trị được không cần phpMyAdmin |
-| 7 | fil001 File, sys010 Thông báo | Đính kèm ảnh cho sản phẩm; chuông thông báo hoạt động |
+| 1 | iam001 Người dùng: đăng nhập, đăng xuất, phiên, CAPTCHA bằng GD, khóa tạm | Đăng nhập được bằng tài khoản mẫu |
+| 2 | iam002 Phân quyền, iam003 Bảo mật truy cập | Phạm vi đúng như ví dụ trong `docs/03-security.md`; chặn đúng LAN/Internet |
+| 3 | sys004 Nhật ký | Mọi thao tác sau đó đều có log |
+| 4 | sys003 Ngôn ngữ, sys002 Cấu hình | Đổi được 3 ngôn ngữ |
+| 5 | mdm001 Đơn vị tính, rồi mdm002 Sản phẩm (cần com001 Đánh số) | **Người dùng duyệt kỹ mdm002**, vì mọi module sau sao theo nó |
+| 6 | Màn hình quản lý: org001 Tổ chức, iam001, iam002, sys001 Module | Quản trị được không cần phpMyAdmin |
+| 7 | fil001 File, com002 Thông báo | Đính kèm ảnh cho sản phẩm; chuông thông báo hoạt động |
 
-- sys003 cần có lệnh `php bin/create-admin.php` để tạo quản trị viên đầu tiên trên máy thật (không nạp dữ liệu mẫu).
-- Khi chưa có sys012 Email, quản trị viên đặt lại mật khẩu cho người dùng.
+- iam001 cần có lệnh `php bin/create-admin.php` để tạo quản trị viên đầu tiên trên máy thật (không nạp dữ liệu mẫu).
+- Khi chưa có com003 Email, quản trị viên đặt lại mật khẩu cho người dùng.
 
 ## Giai đoạn 2: Vận hành
-Phải xong trước khi có dữ liệu thật: sys011 Lập lịch, sys013 Sao lưu, sys012 Email. Trong lúc chờ, sao lưu thủ công bằng `mariadb-dump`.
+Phải xong trước khi có dữ liệu thật: sys005 Lập lịch, sys006 Sao lưu, com003 Email. Trong lúc chờ, sao lưu thủ công bằng `mariadb-dump`.
 
 ## Giai đoạn 3: Nghiệp vụ đầu tiên
 Người dùng chọn nhóm. Đăng ký mã rồi dùng `/new-module`.
 
 ## Giai đoạn 4: Nâng cao, làm khi có nhu cầu thật
-sys014 Nhập/xuất, sys015 Phê duyệt, sys016 Quy trình, sys017 Tìm kiếm, sys018 Giám sát, sys019 Bảo trì, fil002 đến fil004, nhóm doc, rpt, sys020 API, sys021 Tích hợp, sys022 AI, nhóm web.
+com004 Nhập/xuất, com005 Phê duyệt, com006 Quy trình, com007 Tìm kiếm, sys007 Giám sát, sys008 Bảo trì, fil002 đến fil004, nhóm doc, rpt, api001 API, api002 Tích hợp, com008 AI, nhóm web (có chọn chế độ LAN/Internet cho từng website).

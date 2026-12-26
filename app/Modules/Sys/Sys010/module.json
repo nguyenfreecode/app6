@@ -1,8 +1,0 @@
-{
-  "code": "sys010",
-  "version": "1.0.0",
-  "requires": ["sys003"],
-  "permissions": {
-    "notification": ["view", "create"]
-  }
-}

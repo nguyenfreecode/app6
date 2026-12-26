@@ -19,8 +19,8 @@ CREATE TABLE mdm002_category (
   UNIQUE KEY uk_code (company_id, code, is_live),
   KEY ix_org_id (org_id),
   KEY ix_parent_id (parent_id),
-  CONSTRAINT fk_mdm002_category_company_id FOREIGN KEY (company_id) REFERENCES sys002_org (id),
-  CONSTRAINT fk_mdm002_category_org_id     FOREIGN KEY (org_id)     REFERENCES sys002_org (id),
+  CONSTRAINT fk_mdm002_category_company_id FOREIGN KEY (company_id) REFERENCES org001_org (id),
+  CONSTRAINT fk_mdm002_category_org_id     FOREIGN KEY (org_id)     REFERENCES org001_org (id),
   CONSTRAINT fk_mdm002_category_parent_id  FOREIGN KEY (parent_id)  REFERENCES mdm002_category (id)
 ) ENGINE=InnoDB;
 
@@ -50,8 +50,8 @@ CREATE TABLE mdm002_product (
   KEY ix_category_id (category_id),
   KEY ix_unit_id (unit_id),
   KEY ix_name (name),
-  CONSTRAINT fk_mdm002_product_company_id FOREIGN KEY (company_id) REFERENCES sys002_org (id),
-  CONSTRAINT fk_mdm002_product_org_id     FOREIGN KEY (org_id)     REFERENCES sys002_org (id),
+  CONSTRAINT fk_mdm002_product_company_id FOREIGN KEY (company_id) REFERENCES org001_org (id),
+  CONSTRAINT fk_mdm002_product_org_id     FOREIGN KEY (org_id)     REFERENCES org001_org (id),
   CONSTRAINT fk_mdm002_product_category_id FOREIGN KEY (category_id) REFERENCES mdm002_category (id),
   CONSTRAINT fk_mdm002_product_unit_id     FOREIGN KEY (unit_id)     REFERENCES mdm001_unit (id)
 ) ENGINE=InnoDB;
@@ -64,5 +64,5 @@ CREATE TABLE mdm002_product_lang (
   PRIMARY KEY (product_id, lang_code),
   KEY ix_lang_code (lang_code),
   CONSTRAINT fk_mdm002_product_lang_product_id FOREIGN KEY (product_id) REFERENCES mdm002_product (id),
-  CONSTRAINT fk_mdm002_product_lang_lang_code  FOREIGN KEY (lang_code)  REFERENCES sys005_lang (code)
+  CONSTRAINT fk_mdm002_product_lang_lang_code  FOREIGN KEY (lang_code)  REFERENCES sys003_lang (code)
 ) ENGINE=InnoDB;

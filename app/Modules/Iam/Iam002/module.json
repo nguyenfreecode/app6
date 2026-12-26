@@ -1,0 +1,9 @@
+{
+  "code": "iam002",
+  "version": "1.0.0",
+  "requires": ["sys001", "org001", "iam001"],
+  "permissions": {
+    "role": ["view", "create", "edit", "delete", "restore"],
+    "user_role": ["view", "edit"]
+  }
+}

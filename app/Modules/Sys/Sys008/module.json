@@ -1,8 +1,0 @@
-{
-  "code": "sys008",
-  "version": "1.0.0",
-  "requires": [],
-  "permissions": {
-    "ip_range": ["view", "edit"]
-  }
-}

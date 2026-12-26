@@ -20,8 +20,8 @@ CREATE TABLE fil001_file (
   KEY ix_company_id (company_id),
   KEY ix_org_id (org_id),
   KEY ix_sha256 (sha256),
-  CONSTRAINT fk_fil001_file_company_id FOREIGN KEY (company_id) REFERENCES sys002_org (id),
-  CONSTRAINT fk_fil001_file_org_id     FOREIGN KEY (org_id)     REFERENCES sys002_org (id)
+  CONSTRAINT fk_fil001_file_company_id FOREIGN KEY (company_id) REFERENCES org001_org (id),
+  CONSTRAINT fk_fil001_file_org_id     FOREIGN KEY (org_id)     REFERENCES org001_org (id)
 ) ENGINE=InnoDB;
 
 -- Nối file với bản ghi bất kỳ. Quyền xem file theo quyền xem bản ghi đó.

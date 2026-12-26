@@ -9,14 +9,14 @@ Chữ thường, tiếng Anh, số ít. Không đưa tên công ty hoặc chi nh
 |---|---|---|
 | Chính | | `pur003_order` |
 | Chi tiết | `_item` | `pur003_order_item` |
-| Nối nhiều-nhiều | `{a}_{b}` | `sys003_user_org` |
+| Nối nhiều-nhiều | `{a}_{b}` | `iam001_user_org` |
 | Bản dịch | `_lang` | `mdm002_product_lang` |
 | Lịch sử nghiệp vụ | `_his` | `hrm001_contract_his` |
 | Cấu hình | `_config` | `hrm001_config` |
 | Tạm, import | `_tmp` | `inv002_stock_tmp` |
 | View | `_view` | `inv002_stock_view` |
 
-Log thao tác và log thay đổi dữ liệu nằm ở `sys007`. Module không tự tạo bảng log.
+Log thao tác và log thay đổi dữ liệu nằm ở `sys004`. Module không tự tạo bảng log.
 
 ## Tên cột
 
@@ -36,7 +36,7 @@ Log thao tác và log thay đổi dữ liệu nằm ở `sys007`. Module không 
 Chép từ `database/templates/table.sql`.
 
 - `company_id`: công ty sở hữu, dùng cho mã không trùng và lọc nhanh.
-- `org_id`: đơn vị sở hữu, ở **bất kỳ cấp nào** (công ty, chi nhánh, bộ phận hoặc nhóm). Cả hai trỏ về `sys002_org`. Service bảo đảm `org_id` thuộc `company_id`.
+- `org_id`: đơn vị sở hữu, ở **bất kỳ cấp nào** (công ty, chi nhánh, bộ phận hoặc nhóm). Cả hai trỏ về `org001_org`. Service bảo đảm `org_id` thuộc `company_id`.
 - Không tạo riêng `branch_id`, `department_id`, `group_id`: cây tổ chức đã cho biết cấp trên. Khi chuyển một bộ phận sang chi nhánh khác, không phải sửa dữ liệu nghiệp vụ.
 - `row_version`: chống ghi đè khi hai người cùng sửa. Lệnh sửa có `WHERE id = ? AND row_version = ?` và tăng thêm 1; không có dòng nào được sửa thì báo dữ liệu đã thay đổi.
 - Dữ liệu dùng chung mọi công ty (ví dụ `mdm001_unit`) không có hai cột phạm vi.
@@ -59,8 +59,8 @@ UNIQUE KEY uk_code (company_id, code, is_live)
 
 ## Khóa ngoại và quyền đọc/ghi
 
-- Khóa ngoại: trong cùng module, hoặc sang nhóm sys, mdm, fil.
-- Ghi: chỉ bảng của module mình. Đọc trực tiếp: bảng của mình và nhóm sys, mdm, fil. Riêng `rpt` đọc được mọi nhóm.
+- Khóa ngoại: trong cùng module, hoặc sang tầng core (sys, org, iam, com, fil, mdm).
+- Ghi: chỉ bảng của module mình. Đọc trực tiếp: bảng của mình và tầng core (sys, org, iam, com, fil, mdm). Riêng `rpt` đọc được mọi nhóm.
 - Nhóm `web` không tạo khóa ngoại sang database khác, chỉ lưu id.
 
 ## Migration
@@ -69,7 +69,7 @@ UNIQUE KEY uk_code (company_id, code, is_live)
 - Chạy theo ngày, số thứ tự, rồi thứ tự nhóm và mã module.
 - Lệnh DDL của MariaDB không rollback được. Mỗi file nên chỉ làm một việc.
 - Không viết `app6.` hay `app6_web.`. Khi cần tên database (ví dụ tạo view cho web), viết `{{db.main}}` hoặc `{{db.web}}`.
-- Không dùng `DELIMITER`. Nghiệp vụ nằm ở PHP, không dùng stored procedure. Trigger chỉ dùng để khóa bảng nhật ký `sys007`.
+- Không dùng `DELIMITER`. Nghiệp vụ nằm ở PHP, không dùng stored procedure. Trigger chỉ dùng để khóa bảng nhật ký `sys004`.
 
 ## Dữ liệu mẫu
 

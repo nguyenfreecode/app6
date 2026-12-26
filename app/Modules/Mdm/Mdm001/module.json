@@ -1,7 +1,7 @@
 {
   "code": "mdm001",
   "version": "1.0.0",
-  "requires": ["sys005"],
+  "requires": ["sys003"],
   "permissions": {
     "unit": ["view", "create", "edit", "delete", "restore"]
   }

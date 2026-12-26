@@ -17,6 +17,6 @@ CREATE TABLE xxx000_entity (
   PRIMARY KEY (id),
   UNIQUE KEY uk_code (company_id, code, is_live),
   KEY ix_org_id (org_id),
-  CONSTRAINT fk_xxx000_entity_company_id FOREIGN KEY (company_id) REFERENCES sys002_org (id),
-  CONSTRAINT fk_xxx000_entity_org_id     FOREIGN KEY (org_id)     REFERENCES sys002_org (id)
+  CONSTRAINT fk_xxx000_entity_company_id FOREIGN KEY (company_id) REFERENCES org001_org (id),
+  CONSTRAINT fk_xxx000_entity_org_id     FOREIGN KEY (org_id)     REFERENCES org001_org (id)
 ) ENGINE=InnoDB;

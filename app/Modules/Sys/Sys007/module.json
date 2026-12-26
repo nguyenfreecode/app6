@@ -1,9 +1,0 @@
-{
-  "code": "sys007",
-  "version": "1.0.0",
-  "requires": ["sys001"],
-  "permissions": {
-    "operation_log": ["view", "export"],
-    "data_log": ["view", "export"]
-  }
-}

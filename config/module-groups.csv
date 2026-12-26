@@ -1,17 +1,21 @@
 code,layer,db,sort_order,name
 sys,core,main,10,Hệ thống
-mdm,core,main,20,Danh mục dùng chung
-fil,core,main,30,File
-doc,shared,main,40,Tài liệu
-rpt,shared,main,50,Báo cáo
-hrm,business,main,60,Nhân sự
-crm,business,main,70,Khách hàng
-sal,business,main,80,Bán hàng
-pur,business,main,90,Mua hàng
-inv,business,main,100,Kho
-mfg,business,main,110,Sản xuất
-qms,business,main,120,Chất lượng
-eam,business,main,130,"Thiết bị, bảo trì"
-fin,business,main,140,"Tài chính, kế toán"
-prj,business,main,150,Dự án
-web,public,web,160,Trang web công ty
+org,core,main,20,Tổ chức
+iam,core,main,30,Người dùng và phân quyền
+com,core,main,40,Dịch vụ chung
+fil,core,main,50,File
+mdm,core,main,60,Danh mục dùng chung
+doc,shared,main,70,Tài liệu
+rpt,shared,main,80,Báo cáo
+api,shared,main,90,Kết nối hệ thống ngoài
+hrm,business,main,100,Nhân sự
+crm,business,main,110,Khách hàng
+sal,business,main,120,Bán hàng
+pur,business,main,130,Mua hàng
+inv,business,main,140,Kho
+mfg,business,main,150,Sản xuất
+qms,business,main,160,Chất lượng
+eam,business,main,170,"Thiết bị, bảo trì"
+fin,business,main,180,"Tài chính, kế toán"
+prj,business,main,190,Dự án
+web,public,web,200,Trang web công ty

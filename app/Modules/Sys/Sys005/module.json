@@ -1,9 +1,0 @@
-{
-  "code": "sys005",
-  "version": "1.0.0",
-  "requires": ["sys001"],
-  "permissions": {
-    "lang": ["view", "edit"],
-    "text": ["view", "edit"]
-  }
-}

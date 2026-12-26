@@ -24,5 +24,5 @@ CREATE TABLE mdm001_unit_lang (
   PRIMARY KEY (unit_id, lang_code),
   KEY ix_lang_code (lang_code),
   CONSTRAINT fk_mdm001_unit_lang_unit_id   FOREIGN KEY (unit_id)   REFERENCES mdm001_unit (id),
-  CONSTRAINT fk_mdm001_unit_lang_lang_code FOREIGN KEY (lang_code) REFERENCES sys005_lang (code)
+  CONSTRAINT fk_mdm001_unit_lang_lang_code FOREIGN KEY (lang_code) REFERENCES sys003_lang (code)
 ) ENGINE=InnoDB;

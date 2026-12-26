@@ -1,7 +1,7 @@
 {
   "code": "mdm002",
   "version": "1.0.0",
-  "requires": ["sys002", "sys003", "sys005", "sys009", "mdm001", "fil001"],
+  "requires": ["org001", "iam001", "sys003", "com001", "mdm001", "fil001"],
   "permissions": {
     "category": ["view", "create", "edit", "delete", "restore"],
     "product": ["view", "create", "edit", "delete", "restore"]

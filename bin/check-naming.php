@@ -148,7 +148,7 @@ function check_sql(string $file, string $code, array $groups, callable $fail, st
             }
             $sameModule = str_starts_with($target, $code . '_');
             $isWeb = ($groups[substr($code, 0, 3)]['db'] ?? '') !== 'main';
-            if (!$sameModule && ($isWeb || !in_array(substr($target, 0, 3), ['sys', 'mdm', 'fil'], true))) {
+            if (!$sameModule && ($isWeb || ($groups[substr($target, 0, 3)]['layer'] ?? '') !== 'core')) {
                 $fail($where, "khóa ngoại không được trỏ tới '$target'");
             }
         }

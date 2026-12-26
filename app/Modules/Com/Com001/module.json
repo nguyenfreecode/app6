@@ -1,0 +1,8 @@
+{
+  "code": "com001",
+  "version": "1.0.0",
+  "requires": ["org001"],
+  "permissions": {
+    "rule": ["view", "create", "edit", "delete", "restore"]
+  }
+}

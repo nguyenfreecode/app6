@@ -1,7 +1,7 @@
 {
   "code": "fil001",
   "version": "1.0.0",
-  "requires": ["sys001", "sys002"],
+  "requires": ["sys001", "org001"],
   "permissions": {
     "file": ["view", "upload", "download", "delete"]
   }

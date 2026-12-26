@@ -1,32 +1,32 @@
 code,status,phase,name
 sys001,dev,basic,Quản lý module
-sys002,dev,basic,Cơ cấu tổ chức
-sys003,dev,basic,Quản lý người dùng
-sys004,dev,basic,Vai trò và phân quyền
-sys005,dev,basic,Ngôn ngữ
-sys006,dev,basic,Cấu hình hệ thống
-sys007,dev,basic,Nhật ký
-sys008,dev,basic,Bảo mật truy cập
-sys009,dev,basic,Đánh số
-sys010,dev,basic,Thông báo
-sys011,planned,advanced,Lập lịch tác vụ
-sys012,planned,advanced,Email và hàng đợi gửi
-sys013,planned,advanced,Sao lưu và phục hồi
-sys014,planned,advanced,Nhập và xuất dữ liệu
-sys015,planned,advanced,Phê duyệt
-sys016,planned,advanced,Quy trình
-sys017,planned,advanced,Tìm kiếm tập trung
-sys018,planned,advanced,Giám sát hệ thống
-sys019,planned,advanced,Bảo trì hệ thống
-sys020,planned,advanced,Cổng API
-sys021,planned,advanced,Tích hợp hệ thống ngoài
-sys022,planned,advanced,Trợ lý AI
-mdm001,dev,basic,Đơn vị tính
-mdm002,dev,basic,Sản phẩm
+sys002,dev,basic,Cấu hình hệ thống
+sys003,dev,basic,Ngôn ngữ
+sys004,dev,basic,Nhật ký
+sys005,planned,advanced,Lập lịch tác vụ
+sys006,planned,advanced,Sao lưu và phục hồi
+sys007,planned,advanced,Giám sát hệ thống
+sys008,planned,advanced,Bảo trì hệ thống
+org001,dev,basic,Cơ cấu tổ chức
+iam001,dev,basic,Người dùng
+iam002,dev,basic,Vai trò và phân quyền
+iam003,dev,basic,Bảo mật truy cập
+com001,dev,basic,Đánh số
+com002,dev,basic,Thông báo
+com003,planned,advanced,Email và hàng đợi gửi
+com004,planned,advanced,Nhập và xuất dữ liệu
+com005,planned,advanced,Phê duyệt
+com006,planned,advanced,Quy trình
+com007,planned,advanced,Tìm kiếm
+com008,planned,advanced,Trợ lý AI
 fil001,dev,basic,Lưu trữ file
 fil002,planned,advanced,Thư mục
 fil003,planned,advanced,Chia sẻ file
 fil004,planned,advanced,"Quét virus, kiểm tra file"
+mdm001,dev,basic,Đơn vị tính
+mdm002,dev,basic,Sản phẩm
+api001,planned,advanced,Cổng API
+api002,planned,advanced,Tích hợp hệ thống ngoài
 web001,planned,advanced,"Website, tên miền, giao diện"
 web002,planned,advanced,Trang nội dung
 web003,planned,advanced,Tin tức

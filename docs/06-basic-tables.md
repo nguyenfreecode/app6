@@ -7,28 +7,28 @@
 | sys001 Module | `sys001_module_group` | Nhóm và tầng |
 | | `sys001_module` | Danh bạ module, bật/tắt |
 | | `sys001_permission` | Danh mục quyền, tự đồng bộ từ `module.json` |
-| sys002 Tổ chức | `sys002_org` | Cây Công ty → Chi nhánh → Bộ phận → Nhóm |
-| | `sys002_company` | Tên pháp lý, mã số thuế, tiền tệ của công ty |
-| | `sys002_company_module` | Công ty được dùng module nào |
-| sys003 Người dùng | `sys003_user` | Tài khoản |
-| | `sys003_user_org` | Thuộc đơn vị nào, đơn vị chính |
-| | `sys003_session` | Phiên đăng nhập, đăng xuất từ xa |
-| | `sys003_login_his` | Lịch sử đăng nhập, đếm số lần sai |
-| | `sys003_password_reset` | Mã đặt lại mật khẩu |
-| | `sys003_favorite` | Module yêu thích |
-| sys004 Phân quyền | `sys004_role` | Vai trò |
-| | `sys004_role_permission` | Vai trò được làm gì |
-| | `sys004_user_role` | Ai giữ vai trò nào, ở đơn vị nào |
-| sys005 Ngôn ngữ | `sys005_lang` | Ngôn ngữ và định dạng |
-| | `sys005_text` | Bản dịch sửa đè |
-| sys006 Cấu hình | `sys006_setting` | Tham số theo hệ thống hoặc công ty |
-| sys007 Nhật ký | `sys007_operation_log` | Ai làm gì |
-| | `sys007_data_log` | Giá trị trước và sau |
-| sys008 Bảo mật | `sys008_ip_range` | Dải IP nội bộ, proxy, chặn |
-| sys009 Đánh số | `sys009_rule` | Mẫu số |
-| | `sys009_counter` | Số hiện tại |
-| sys010 Thông báo | `sys010_notification` | Nội dung |
-| | `sys010_notification_user` | Người nhận, đã đọc |
+| sys002 Cấu hình | `sys002_setting` | Tham số theo hệ thống hoặc công ty |
+| sys003 Ngôn ngữ | `sys003_lang` | Ngôn ngữ và định dạng |
+| | `sys003_text` | Bản dịch sửa đè |
+| sys004 Nhật ký | `sys004_operation_log` | Ai làm gì |
+| | `sys004_data_log` | Giá trị trước và sau |
+| org001 Tổ chức | `org001_org` | Cây Công ty → Chi nhánh → Bộ phận → Nhóm |
+| | `org001_company` | Tên pháp lý, mã số thuế, tiền tệ của công ty |
+| | `org001_company_module` | Công ty được dùng module nào |
+| iam001 Người dùng | `iam001_user` | Tài khoản |
+| | `iam001_user_org` | Thuộc đơn vị nào, đơn vị chính |
+| | `iam001_session` | Phiên đăng nhập, đăng xuất từ xa |
+| | `iam001_login_his` | Lịch sử đăng nhập, đếm số lần sai |
+| | `iam001_password_reset` | Mã đặt lại mật khẩu |
+| | `iam001_favorite` | Module yêu thích |
+| iam002 Phân quyền | `iam002_role` | Vai trò |
+| | `iam002_role_permission` | Vai trò được làm gì |
+| | `iam002_user_role` | Ai giữ vai trò nào, ở đơn vị nào |
+| iam003 Bảo mật | `iam003_ip_range` | Dải IP nội bộ, proxy, chặn |
+| com001 Đánh số | `com001_rule` | Mẫu số |
+| | `com001_counter` | Số hiện tại |
+| com002 Thông báo | `com002_notification` | Nội dung |
+| | `com002_notification_user` | Người nhận, đã đọc |
 | fil001 File | `fil001_file` | Thông tin file |
 | | `fil001_link` | File thuộc bản ghi nào |
 | mdm001 Đơn vị tính | `mdm001_unit`, `mdm001_unit_lang` | Đơn vị tính, bản dịch |
@@ -41,16 +41,16 @@
 
 ```mermaid
 erDiagram
-  sys002_org ||--o{ sys002_org : "cấp trên"
-  sys002_org ||--o{ sys003_user_org : ""
-  sys003_user ||--o{ sys003_user_org : ""
-  sys003_user ||--o{ sys004_user_role : ""
-  sys004_role ||--o{ sys004_user_role : ""
-  sys002_org ||--o{ sys004_user_role : "áp dụng tại"
-  sys004_role ||--o{ sys004_role_permission : ""
-  sys001_permission ||--o{ sys004_role_permission : ""
+  org001_org ||--o{ org001_org : "cấp trên"
+  org001_org ||--o{ iam001_user_org : ""
+  iam001_user ||--o{ iam001_user_org : ""
+  iam001_user ||--o{ iam002_user_role : ""
+  iam002_role ||--o{ iam002_user_role : ""
+  org001_org ||--o{ iam002_user_role : "áp dụng tại"
+  iam002_role ||--o{ iam002_role_permission : ""
+  sys001_permission ||--o{ iam002_role_permission : ""
   sys001_module ||--o{ sys001_permission : ""
-  sys002_org ||--o{ mdm002_product : "sở hữu"
+  org001_org ||--o{ mdm002_product : "sở hữu"
   mdm001_unit ||--o{ mdm002_product : ""
   mdm002_category ||--o{ mdm002_product : ""
   fil001_file ||--o{ fil001_link : ""

@@ -1,0 +1,9 @@
+{
+  "code": "org001",
+  "version": "1.0.0",
+  "requires": ["sys001"],
+  "permissions": {
+    "org": ["view", "create", "edit", "delete", "restore"],
+    "company_module": ["view", "edit"]
+  }
+}
