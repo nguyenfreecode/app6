@@ -9,12 +9,12 @@ try {
         throw new RuntimeException('Chỉ nạp dữ liệu mẫu khi APP_ENV=dev.');
     }
     $main = connect_db($env, 'main');
-    $main->exec('CREATE TABLE IF NOT EXISTS sys010_seed (
+    $main->exec('CREATE TABLE IF NOT EXISTS sys001_seed (
         file_name  VARCHAR(190) NOT NULL PRIMARY KEY,
         applied_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB');
-    $done = $main->query('SELECT file_name FROM sys010_seed')->fetchAll(PDO::FETCH_COLUMN);
-    $record = $main->prepare('INSERT INTO sys010_seed (file_name) VALUES (?)');
+    $done = $main->query('SELECT file_name FROM sys001_seed')->fetchAll(PDO::FETCH_COLUMN);
+    $record = $main->prepare('INSERT INTO sys001_seed (file_name) VALUES (?)');
     $groups = module_groups();
     $count = 0;
 

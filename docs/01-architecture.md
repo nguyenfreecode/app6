@@ -73,22 +73,22 @@ Hành động chuẩn: `view`, `create`, `edit`, `delete`, `restore`, `approve`,
 
 ## Hooks: để dịch vụ hệ thống dùng được dữ liệu nghiệp vụ
 
-Tầng core không được phụ thuộc tầng business. Vì vậy `sys015` Tìm kiếm không gọi `hrm001`, mà `hrm001` **tự khai báo** class phục vụ tìm kiếm trong `hooks`. Class đó triển khai interface đặt ở `app/Core/Contracts/`.
+Tầng core không được phụ thuộc tầng business. Vì vậy `sys017` Tìm kiếm không gọi `hrm001`, mà `hrm001` **tự khai báo** class phục vụ tìm kiếm trong `hooks`. Class đó triển khai interface đặt ở `app/Core/Contracts/`.
 
 | Hook | Dịch vụ sử dụng |
 |---|---|
-| `search` | sys015 Tìm kiếm |
-| `import`, `export` | sys011 Nhập và xuất |
-| `jobs` | sys020 Lập lịch |
-| `health` | sys014 Giám sát |
-| `ai` | sys017 Trợ lý AI |
-| `api` | sys019 Cổng API |
+| `search` | sys017 Tìm kiếm |
+| `import`, `export` | sys014 Nhập và xuất |
+| `jobs` | sys011 Lập lịch |
+| `health` | sys018 Giám sát |
+| `ai` | sys022 Trợ lý AI |
+| `api` | sys020 Cổng API |
 
 Giá trị là đường dẫn class trong module, không có `.php`. Danh sách hook được tạo sẵn trong cache, không quét thư mục khi chạy.
 
 ## Dịch vụ nền trong Core
 
-Log, cache, đa ngôn ngữ, xác thực và phân quyền được gần như mọi module dùng. Interface của chúng đặt ở `app/Core/Contracts/`, phần triển khai ở sys001, sys003, sys004, sys005, sys016. Module không cần khai báo các dịch vụ này trong `requires`, nhờ đó tránh phụ thuộc vòng giữa các module sys.
+Log, cache, đa ngôn ngữ, xác thực và phân quyền được gần như mọi module dùng. Interface của chúng đặt ở `app/Core/Contracts/`, phần triển khai ở sys005, sys003, sys004, sys007. Riêng cache nằm hẳn trong Core. Module không cần khai báo các dịch vụ này trong `requires`, nhờ đó tránh phụ thuộc vòng giữa các module sys.
 
 ## Gọi module khác
 

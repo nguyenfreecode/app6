@@ -33,6 +33,9 @@ foreach ($registry as $code => $module) {
     if (!preg_match('/^[a-z]{3}\d{3}$/', $code) || $layerOf($code) === null) {
         $fail('config/module-registry.csv', "mã '$code' sai mẫu hoặc nhóm chưa khai báo");
     }
+    if (!in_array($module['phase'] ?? '', ['basic', 'advanced'], true)) {
+        $fail('config/module-registry.csv', "$code: cột phase phải là basic hoặc advanced");
+    }
     if (!in_array($module['status'], ['planned', 'dev', 'active', 'retired'], true)) {
         $fail('config/module-registry.csv', "$code: trạng thái '{$module['status']}' không hợp lệ");
     }
@@ -123,7 +126,7 @@ function check_sql(string $file, string $code, array $groups, callable $fail, st
         }
     }
 
-    $writes = '/\b(?:CREATE\s+(?:OR\s+REPLACE\s+)?(?:TEMPORARY\s+)?(?:TABLE|VIEW)(?:\s+IF\s+NOT\s+EXISTS)?|ALTER\s+TABLE|DROP\s+(?:TABLE|VIEW)(?:\s+IF\s+EXISTS)?|TRUNCATE(?:\s+TABLE)?|RENAME\s+TABLE|(?:INSERT|REPLACE)(?:\s+IGNORE)?\s+INTO|DELETE\s+FROM|(?<!ON )(?<!KEY )UPDATE)\s+' . $name . '/i';
+    $writes = '/\b(?:CREATE\s+(?:OR\s+REPLACE\s+)?(?:TEMPORARY\s+)?(?:TABLE|VIEW)(?:\s+IF\s+NOT\s+EXISTS)?|ALTER\s+TABLE|DROP\s+(?:TABLE|VIEW)(?:\s+IF\s+EXISTS)?|TRUNCATE(?:\s+TABLE)?|RENAME\s+TABLE|(?:INSERT|REPLACE)(?:\s+IGNORE)?\s+INTO|DELETE\s+FROM|(?<!ON )(?<!KEY )(?<!BEFORE )(?<!AFTER )UPDATE)\s+' . $name . '/i';
     preg_match_all($writes, $sql, $written);
     foreach (array_unique($written[1]) as $table) {
         $table = preg_replace('/^.*\./', '', $table);

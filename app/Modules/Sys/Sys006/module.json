@@ -1,0 +1,8 @@
+{
+  "code": "sys006",
+  "version": "1.0.0",
+  "requires": ["sys001", "sys002"],
+  "permissions": {
+    "setting": ["view", "edit"]
+  }
+}

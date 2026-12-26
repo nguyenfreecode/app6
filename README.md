@@ -30,7 +30,13 @@ Chạy từng câu, kiểm tra kết quả và commit trước khi sang câu ti�
 
 1. `Đọc CLAUDE.md và toàn bộ docs/. Lập kế hoạch cho Giai đoạn 0 trong docs/04-roadmap.md, chưa viết code.`
 2. `Thực hiện Giai đoạn 0 theo kế hoạch đã duyệt.`
-3. `/new-module sys010`, rồi lần lượt các module theo thứ tự trong lộ trình. sys010 và sys002 đã có sẵn bảng.
+3. `/new-module sys003`, rồi lần lượt theo các bước của Giai đoạn 1.
+
+Tài khoản mẫu: `admin`, `manager.a`, `sales.a`, `viewer.b`. Mật khẩu: `App6@2026`.
+
+## Nếu đã cài bản trước
+
+Mã module và bảng đã được thiết kế lại. Xóa thư mục `app/Modules` cũ **trước khi** giải nén. Nếu database chỉ có dữ liệu mẫu, chạy `DROP DATABASE app6; DROP DATABASE app6_web;` rồi làm lại từ bước 3.
 
 ## Thư mục
 

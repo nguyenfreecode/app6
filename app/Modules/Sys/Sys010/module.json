@@ -1,8 +1,8 @@
 {
   "code": "sys010",
   "version": "1.0.0",
-  "requires": [],
+  "requires": ["sys003"],
   "permissions": {
-    "module": ["view", "edit"]
+    "notification": ["view", "create"]
   }
 }

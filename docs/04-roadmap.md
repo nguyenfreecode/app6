@@ -9,40 +9,27 @@ Mỗi giai đoạn chỉ bắt đầu khi giai đoạn trước đã chạy đư
 - Trang kiểm tra trạng thái: PHP, Phalcon, kết nối database.
 - Xong khi: mở `http://localhost/app6` thấy layout, URL sai trả 404 đúng.
 
-## Giai đoạn 1: Hệ thống cốt lõi
-| Thứ tự | Module | Phạm vi |
+## Giai đoạn 1: Module căn bản
+**Chỉ làm phần này trước.** Bảng và dữ liệu mẫu của cả 13 module đã có sẵn, xem `docs/06-basic-tables.md`.
+
+| Bước | Module | Xong khi |
 |---|---|---|
-| 1 | sys010 Quản lý module | Danh sách nhóm, module, bật/tắt (đã có migration) |
-| 2 | sys002 Cơ cấu tổ chức | Nhiều công ty; Công ty → Chi nhánh → Bộ phận → Nhóm (đã có migration và dữ liệu mẫu) |
-| 3 | sys016 Bộ nhớ đệm | Cache bằng file, xóa theo nhóm |
-| 4 | sys003 Người dùng | Đăng nhập, khóa/mở, quên mật khẩu, CAPTCHA bằng GD, lịch sử đăng nhập, thuộc nhiều đơn vị, chế độ LAN/Internet |
-| 5 | sys004 Phân quyền | Vai trò, quyền, phạm vi tổ chức, nhiều vai trò, kế thừa, chế độ LAN/Internet |
-| 6 | sys001 Ngôn ngữ | vi (mặc định), zh-TW, en; định dạng ngày, số, tiền |
-| 7 | sys005 Log | Log thao tác, log thay đổi dữ liệu trước/sau, tìm kiếm |
-| 8 | sys021 Bảo mật | Dải IP nội bộ, chính sách mật khẩu, khóa tạm khi sai nhiều lần |
+| 1 | sys003 Người dùng: đăng nhập, đăng xuất, phiên, CAPTCHA bằng GD, khóa tạm | Đăng nhập được bằng tài khoản mẫu |
+| 2 | sys004 Phân quyền, sys008 Bảo mật truy cập | Phạm vi đúng như ví dụ trong `docs/03-security.md`; chặn đúng LAN/Internet |
+| 3 | sys007 Nhật ký | Mọi thao tác sau đó đều có log |
+| 4 | sys005 Ngôn ngữ, sys006 Cấu hình | Đổi được 3 ngôn ngữ |
+| 5 | mdm001 Đơn vị tính, rồi mdm002 Sản phẩm (cần sys009 Đánh số) | **Người dùng duyệt kỹ mdm002**, vì mọi module sau sao theo nó |
+| 6 | Màn hình quản lý: sys002 Tổ chức, sys003, sys004, sys001 Module | Quản trị được không cần phpMyAdmin |
+| 7 | fil001 File, sys010 Thông báo | Đính kèm ảnh cho sản phẩm; chuông thông báo hoạt động |
 
-## Giai đoạn 2: Module mẫu
-`mdm001` Sản phẩm: danh sách, thêm, sửa, xóa, thùng rác, khôi phục, đa ngôn ngữ, phân quyền, log, dữ liệu mẫu, kiểm thử.
-Người dùng duyệt kỹ module này, vì **mọi module sau sẽ sao theo nó**.
+- sys003 cần có lệnh `php bin/create-admin.php` để tạo quản trị viên đầu tiên trên máy thật (không nạp dữ liệu mẫu).
+- Khi chưa có sys012 Email, quản trị viên đặt lại mật khẩu cho người dùng.
 
-## Giai đoạn 3: Dịch vụ vận hành
-Làm trước khi có dữ liệu thật.
-| Thứ tự | Module |
-|---|---|
-| 1 | sys020 Lập lịch |
-| 2 | sys013 Sao lưu và phục hồi |
-| 3 | sys012 Email và hàng đợi |
-| 4 | sys008 Thông báo |
-| 5 | sys014 Giám sát, sys022 Bảo trì |
+## Giai đoạn 2: Vận hành
+Phải xong trước khi có dữ liệu thật: sys011 Lập lịch, sys013 Sao lưu, sys012 Email. Trong lúc chờ, sao lưu thủ công bằng `mariadb-dump`.
 
-## Giai đoạn 4: Dịch vụ cho nghiệp vụ
-fil001 Lưu trữ file, fil002 Thư mục, sys009 Đánh số, sys011 Nhập/xuất, sys007 Phê duyệt, sys006 Quy trình, sys015 Tìm kiếm.
+## Giai đoạn 3: Nghiệp vụ đầu tiên
+Người dùng chọn nhóm. Đăng ký mã rồi dùng `/new-module`.
 
-## Giai đoạn 5: Nghiệp vụ
-Người dùng chọn nhóm đầu tiên. Đăng ký mã rồi dùng `/new-module`.
-
-## Giai đoạn 6: Kết nối và AI
-sys019 Cổng API, sys018 Tích hợp, sys017 Trợ lý AI. Làm sau khi đã có dữ liệu nghiệp vụ để dùng.
-
-## Giai đoạn 7: Website công ty
-web001 đến web007, theo `docs/03-security.md`.
+## Giai đoạn 4: Nâng cao, làm khi có nhu cầu thật
+sys014 Nhập/xuất, sys015 Phê duyệt, sys016 Quy trình, sys017 Tìm kiếm, sys018 Giám sát, sys019 Bảo trì, fil002 đến fil004, nhóm doc, rpt, sys020 API, sys021 Tích hợp, sys022 AI, nhóm web.

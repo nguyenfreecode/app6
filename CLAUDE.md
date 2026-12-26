@@ -11,7 +11,7 @@ Trả lời, viết tài liệu và chú thích code bằng **tiếng Việt**. 
 ## Lệnh
 - `php bin/check-naming.php` kiểm tra đặt tên và ranh giới module. **Phải đạt trước khi báo xong việc.**
 - `php bin/migrate.php --status` xem migration chưa chạy
-- `php bin/migrate.php` chạy migration và đồng bộ danh bạ module
+- `php bin/migrate.php` chạy migration và đồng bộ danh bạ module, quyền
 - `php bin/seed.php` nạp dữ liệu mẫu chưa nạp (chỉ chạy khi `APP_ENV=dev`)
 
 ## Bốn tầng, 16 nhóm (nguồn chính: `config/module-groups.csv`)
@@ -34,13 +34,15 @@ Trả lời, viết tài liệu và chú thích code bằng **tiếng Việt**. 
 9. Không sửa migration đã chạy. Tạo migration mới.
 10. File đính kèm luôn đi qua `fil001`. Module không tự tạo bảng đính kèm hoặc tự ghi file.
 11. Module nghiệp vụ dùng lại dịch vụ hệ thống (email, thông báo, đánh số, nhập/xuất, tìm kiếm, lịch, cache, AI...), không tự xây lại. Tra bảng trong `docs/05-system-services.md`.
-12. Mỗi module có đủ migration tạo bảng và dữ liệu mẫu trong `Seeds/`. Dữ liệu mẫu có ít nhất 2 công ty để thử phạm vi dữ liệu.
+12. **Hiện chỉ làm module có `phase` = `basic`** trong danh bạ. Không tự làm module `advanced` khi người dùng chưa yêu cầu.
+13. Mỗi module có đủ migration tạo bảng và dữ liệu mẫu trong `Seeds/`. Dữ liệu mẫu có ít nhất 2 công ty để thử phạm vi dữ liệu.
 
 ## Tài liệu, đọc khi cần
 - Kiến trúc, cấu trúc module, gọi giữa các module: `docs/01-architecture.md`
 - Chuẩn database đầy đủ: `docs/02-database.md`
 - Bảo mật, phân quyền, website công khai: `docs/03-security.md`
 - Lộ trình và phạm vi module hệ thống: `docs/04-roadmap.md`
+- **Bảng của 13 module căn bản, tài khoản mẫu: `docs/06-basic-tables.md`**
 - Dịch vụ hệ thống, truy cập LAN/Internet, AI, sao lưu: `docs/05-system-services.md`
 - Đặc tả từng module: `docs/modules/{mã}.md`
 
