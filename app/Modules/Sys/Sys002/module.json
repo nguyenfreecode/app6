@@ -1,0 +1,8 @@
+{
+  "code": "sys002",
+  "version": "1.0.0",
+  "requires": [],
+  "permissions": {
+    "org": ["view", "create", "edit", "delete", "restore", "import", "export"]
+  }
+}

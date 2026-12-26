@@ -1,0 +1,11 @@
+# Mọi request vào thư mục gốc được chuyển vào public/, nên .env, app/, docs/... không lộ ra ngoài.
+# Trên máy chủ thật, đặt DocumentRoot thẳng vào public/.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

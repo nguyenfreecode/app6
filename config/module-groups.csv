@@ -1,0 +1,17 @@
+code,layer,db,sort_order,name
+sys,core,main,10,Hệ thống
+mdm,core,main,20,Danh mục dùng chung
+fil,core,main,30,File
+doc,shared,main,40,Tài liệu
+rpt,shared,main,50,Báo cáo
+hrm,business,main,60,Nhân sự
+crm,business,main,70,Khách hàng
+sal,business,main,80,Bán hàng
+pur,business,main,90,Mua hàng
+inv,business,main,100,Kho
+mfg,business,main,110,Sản xuất
+qms,business,main,120,Chất lượng
+eam,business,main,130,"Thiết bị, bảo trì"
+fin,business,main,140,"Tài chính, kế toán"
+prj,business,main,150,Dự án
+web,public,web,160,Trang web công ty

@@ -1,0 +1,8 @@
+{
+  "code": "sys010",
+  "version": "1.0.0",
+  "requires": [],
+  "permissions": {
+    "module": ["view", "edit"]
+  }
+}

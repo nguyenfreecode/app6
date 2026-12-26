@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(php bin/check-naming.php)",
+      "Bash(php bin/migrate.php --status)",
+      "Bash(php -l *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(php bin/migrate.php)",
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Edit(/config/module-groups.csv)"
+    ],
+    "deny": [
+      "Read(/.env)",
+      "Edit(/.env)",
+      "Read(/storage/files/**)"
+    ]
+  }
+}

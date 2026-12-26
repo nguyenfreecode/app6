@@ -1,0 +1,35 @@
+code,status,name
+sys001,planned,Quản lý ngôn ngữ
+sys002,dev,Cơ cấu tổ chức
+sys003,planned,Quản lý người dùng
+sys004,planned,Phân quyền
+sys005,planned,Quản lý log
+sys006,planned,Quản lý quy trình
+sys007,planned,Quản lý phê duyệt
+sys008,planned,Thông báo
+sys009,planned,Đánh số
+sys010,dev,Quản lý module
+sys011,planned,Nhập và xuất dữ liệu
+sys012,planned,Email và hàng đợi gửi
+sys013,planned,Sao lưu và phục hồi
+sys014,planned,Giám sát hệ thống
+sys015,planned,Tìm kiếm tập trung
+sys016,planned,Bộ nhớ đệm
+sys017,planned,Trợ lý AI
+sys018,planned,Tích hợp hệ thống ngoài
+sys019,planned,Cổng API
+sys020,planned,Lập lịch tác vụ
+sys021,planned,Chính sách bảo mật
+sys022,planned,Bảo trì hệ thống
+mdm001,planned,Sản phẩm
+fil001,planned,Lưu trữ file
+fil002,planned,Thư mục
+fil003,planned,Chia sẻ file
+fil004,planned,"Quét virus, kiểm tra file"
+web001,planned,"Website, tên miền, giao diện"
+web002,planned,Trang nội dung
+web003,planned,Tin tức
+web004,planned,Menu
+web005,planned,"Banner, thư viện ảnh"
+web006,planned,Liên hệ
+web007,planned,Tuyển dụng
